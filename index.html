@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>T Sai Krishna Murthy — Prompt Engineer · Developer · Designer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Condiment&family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          sans: ['Inter', 'system-ui', 'sans-serif'],
+          serif: ['"Instrument Serif"', 'serif'],
+          grotesk: ['Anton', 'system-ui', 'sans-serif'],
+          condiment: ['Condiment', 'cursive'],
+          mono: ['ui-monospace','SFMono-Regular','Menlo','monospace'],
+        },
+        colors: {
+          cream: '#EFF4FF',
+          neon: '#6FFF00',
+          deep: '#010828',
+        },
+      },
+    },
+  };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.15/dist/hls.min.js"></script>
+<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/framer-motion@11.11.17/dist/framer-motion.js" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    background: #0a0a0a;
+    font-family: 'Barlow', system-ui, sans-serif;
+    color: #fff;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .hero {
+    position: relative;
+    width: 100%;
+    min-height: 90vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Video background */
+  .hero__video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  /* Nav */
+  .nav {
+    position: relative;
+    z-index: 10;
+    margin: 20px auto 0;
+    width: calc(100% - 40px);
+    max-width: 1280px;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow:
+      0 1px 2px rgba(0, 0, 0, 0.04),
+      0 8px 24px rgba(0, 0, 0, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 10px 10px 22px;
+    height: 72px;
+  }
+
+  .nav__logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #111;
+    text-decoration: none;
+  }
+
+  .nav__logo-mark {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: #111;
+    display: grid;
+    place-items: center;
+    color: #fff;
+  }
+
+  .nav__logo-text {
+    font-family: 'Barlow', sans-serif;
+    font-weight: 700;
+    font-size: 20px;
+    letter-spacing: -0.02em;
+    color: #111;
+    white-space: nowrap;
+  }
+
+  .nav__menu {
+    display: flex;
+    align-items: center;
+    gap: 34px;
+    list-style: none;
+  }
+
+  .nav__menu a {
+    font-family: 'Barlow', sans-serif;
+    font-weight: 500;
+    font-size: 14px;
+    color: #222;
+    text-decoration: none;
+    letter-spacing: 0.01em;
+    transition: opacity 0.2s ease;
+  }
+
+  .nav__menu a:hover { opacity: 0.6; }
+
+  .nav__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: #222;
+    color: #fff;
+    border: none;
+    border-radius: 999px;
+    padding: 8px 8px 8px 22px;
+    font-family: 'Barlow', sans-serif;
+    font-weight: 500;
+    font-size: 14px;
+    cursor: pointer;
+    height: 52px;
+    white-space: nowrap;
+    transition: background 0.2s ease, transform 0.2s ease;
+  }
+
+  .nav__cta:hover { background: #000; }
+
+  .nav__cta-circle {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #fff;
+    color: #111;
+    display: grid;
+    place-items: center;
+    transition: transform 0.3s ease;
+  }
+
+  .nav__cta:hover .nav__cta-circle {
+    transform: rotate(45deg);
+  }
+
+  .nav__cta-circle svg {
+    transform: rotate(-45deg);
+    width: 14px;
+    height: 14px;
+  }
+
+  /* Hero content */
+  .hero__content {
+    position: relative;
+    z-index: 5;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 80px 24px 100px;
+  }
+
+  .hero__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    font-size: 13px;
+    font-weight: 500;
+    color: #fff;
+    letter-spacing: 0.02em;
+    margin-bottom: 28px;
+  }
+
+  .hero__eyebrow .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #4ade80;
+    box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.25);
+  }
+
+  .hero__headline {
+    color: #fff;
+    font-family: 'Barlow', sans-serif;
+    font-weight: 600;
+    font-size: clamp(42px, 7vw, 84px);
+    line-height: 1.05;
+    letter-spacing: -4px;
+    max-width: 1100px;
+  }
+
+  .hero__headline .serif {
+    display: block;
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(44px, 7.2vw, 84px);
+    line-height: 1.2;
+    letter-spacing: -2px;
+    margin-top: 10px;
+    padding-bottom: 14px;
+  }
+
+  .hero__subtext {
+    margin-top: 72px;
+    font-family: 'Barlow', sans-serif;
+    font-weight: 500;
+    font-size: 18px;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.92);
+    max-width: 620px;
+  }
+
+  @media (min-width: 1100px) {
+    .hero__subtext { margin-top: 88px; }
+  }
+
+  .hero__cta {
+    margin-top: 36px;
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    background: #fff;
+    color: #111;
+    border: none;
+    border-radius: 999px;
+    padding: 18px 32px 18px 22px;
+    font-family: 'Barlow', sans-serif;
+    font-weight: 500;
+    font-size: 17px;
+    cursor: pointer;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .hero__cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.3);
+  }
+
+  .hero__cta-play {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #111;
+    color: #fff;
+    display: grid;
+    place-items: center;
+  }
+
+  .hero__cta-play svg {
+    width: 10px;
+    height: 10px;
+    transform: translateX(1px);
+  }
+
+  /* Bottom meta row */
+  .hero__meta {
+    position: relative;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 36px 28px;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .hero__meta .dash {
+    display: inline-block;
+    width: 22px;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.6);
+    margin-right: 10px;
+    vertical-align: middle;
+  }
+
+  /* Responsive */
+  @media (max-width: 860px) {
+    .nav { height: 64px; padding: 8px 8px 8px 18px; }
+    .nav__menu { display: none; }
+    .nav__cta { padding: 6px 6px 6px 18px; height: 48px; font-size: 13px; }
+    .nav__cta-circle { width: 36px; height: 36px; }
+    .hero__headline { letter-spacing: -1.5px; }
+    .hero__headline .serif { letter-spacing: -1px; }
+    .hero__content { padding: 56px 20px 72px; }
+    .hero__subtext { margin-top: 40px; font-size: 16px; }
+    .hero__meta { display: none; }
+  }
+  @media (max-width: 480px) {
+    .hero { min-height: 88vh; }
+    .nav { width: calc(100% - 24px); margin-top: 14px; padding: 6px 6px 6px 14px; }
+    .nav__logo-text { font-size: 17px; }
+    .nav__cta { padding: 5px 5px 5px 14px; height: 44px; font-size: 12px; }
+    .nav__cta-circle { width: 34px; height: 34px; }
+    .hero__eyebrow { font-size: 11px; padding: 7px 14px; margin-bottom: 22px; }
+    .hero__headline { letter-spacing: -1px; font-size: clamp(34px, 10vw, 52px); }
+    .hero__headline .serif { letter-spacing: -0.5px; font-size: clamp(34px, 10vw, 52px); margin-top: 6px; }
+    .hero__subtext { margin-top: 32px; font-size: 15px; }
+    .hero__cta { font-size: 15px; padding: 14px 24px 14px 18px; margin-top: 28px; }
+  }
+
+  /* ===== Mindloop design tokens ===== */
+  :root {
+    --background: 0 0% 0%;
+    --foreground: 0 0% 100%;
+    --card: 0 0% 5%;
+    --card-foreground: 0 0% 100%;
+    --primary: 0 0% 100%;
+    --primary-foreground: 0 0% 0%;
+    --secondary: 0 0% 12%;
+    --secondary-foreground: 0 0% 85%;
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 65%;
+    --accent: 170 15% 45%;
+    --accent-foreground: 0 0% 100%;
+    --border: 0 0% 20%;
+    --input: 0 0% 18%;
+    --ring: 0 0% 40%;
+    --hero-subtitle: 210 17% 95%;
+  }
+
+  .mindloop-root, .mindloop-root * {
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+  .mindloop-root .font-serif {
+    font-family: 'Instrument Serif', serif !important;
+  }
+
+  .liquid-glass {
+    background: rgba(255, 255, 255, 0.01);
+    background-blend-mode: luminosity;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    border: none;
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.1);
+    position: relative;
+    overflow: hidden;
+  }
+  /* Orbis-inspired tokens */
+  .orbis-section, .orbis-section * { font-family: 'Anton', system-ui, sans-serif; }
+  .orbis-section .font-condiment { font-family: 'Condiment', cursive !important; }
+  .orbis-section .font-mono-s { font-family: ui-monospace, SFMono-Regular, Menlo, monospace !important; }
+
+  .texture-overlay {
+    position: fixed; inset: 0; z-index: 40; pointer-events: none;
+    background-image: url('assets/texture.png'); background-size: 256px 256px;
+    mix-blend-mode: lighten; opacity: 0.45;
+  }
+</style>
+</head>
+<body>
+  <div class="texture-overlay" aria-hidden="true"></div>
+  <section class="hero">
+    <video class="hero__video" autoplay muted loop playsinline preload="auto" poster="">
+      <source src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260228_065522_522e2295-ba22-457e-8fdb-fbcd68109c73.mp4" type="video/mp4" />
+    </video>
+
+    <!-- Nav -->
+    <nav class="nav" aria-label="Primary">
+      <a class="nav__logo" href="#">
+        <span class="nav__logo-mark" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="2" fill="none"/>
+            <circle cx="12" cy="12" r="3" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="nav__logo-text">Sai Krishna</span>
+      </a>
+
+      <ul class="nav__menu">
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#certifications">Certifications</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <a class="nav__cta" href="#contact" style="text-decoration:none;">
+        Get In Touch
+        <span class="nav__cta-circle" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M5 19 L19 5 M9 5 H19 V15" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+      </a>
+    </nav>
+
+    <!-- Hero content -->
+    <div class="hero__content">
+      <span class="hero__eyebrow">
+        <span class="dot"></span>
+        Open to opportunities — April 2026
+      </span>
+
+      <h1 class="hero__headline">
+        Prompt engineer who ships
+        <span class="serif">ideas into interfaces</span>
+      </h1>
+
+      <p class="hero__subtext">
+        T Sai Krishna Murthy — AI &amp; Data Science student, web developer, prompt engineer and graphic designer.
+      </p>
+
+      <a class="hero__cta" href="#about" style="text-decoration:none;">
+        <span class="hero__cta-play" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path d="M6 4 L20 12 L6 20 Z"/>
+          </svg>
+        </span>
+        Explore My Work
+      </a>
+    </div>
+
+    <!-- Bottom meta -->
+    <div class="hero__meta">
+      <span><span class="dash"></span>Scroll to explore</span>
+      <span>Based in India · Remote worldwide</span>
+    </div>
+  </section>
+
+  <!-- Loader mounts here (on top of everything while active) -->
+  <div id="loader-root"></div>
+
+  <!-- Mindloop landing mounts here -->
+  <div id="mindloop-root"></div>
+
+  <script type="text/babel" data-presets="env,react" src="loader.jsx"></script>
+  <script type="text/babel" data-presets="env,react" src="mindloop.jsx"></script>
+</body>
+</html>
