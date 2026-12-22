@@ -455,6 +455,32 @@ const PROJECTS = [
   },
 ];
 
+/* ---------- Featured project: BunkBuddy ---------- */
+function FeaturedProject() {
+  return (
+    <motion.a {...fadeUp(0.1)} href="bunkbuddy/"
+      className="liquid-glass group block rounded-[32px] p-[18px] mt-12 md:mt-16 transition-colors hover:bg-white/[0.04]">
+      <div className="grid lg:grid-cols-2 gap-6 lg:gap-12 items-center">
+        <div className="w-full rounded-[24px] overflow-hidden aspect-square lg:aspect-[5/4]">
+          <img src="bunkbuddy/card.webp" width="1000" height="1000" loading="lazy" className="w-full h-full object-cover object-top"
+            alt="BunkBuddy running on two phones: today's classes and the bunk calculator" />
+        </div>
+        <div className="px-2 pb-4 lg:py-6 lg:pr-8">
+          <p className="uppercase text-[11px] tracking-[0.2em] text-cream/60 font-mono-s">Android App</p>
+          <h3 className="uppercase text-[40px] sm:text-[56px] lg:text-[72px] text-cream mt-2 leading-[1]">BunkBuddy</h3>
+          <p className="text-[15px] md:text-[17px] leading-[1.55] text-cream/80 mt-5 max-w-[46ch]" style={{ fontFamily: "Inter, system-ui, sans-serif" }}>
+            Tells college students exactly how many classes they can skip, and how to recover when they skip too many. Subject targets, timetable, home screen widget and a shareable report, all offline with zero permissions.
+          </p>
+          <p className="text-[14px] text-cream/60 mt-4" style={{ fontFamily: "Inter, system-ui, sans-serif" }}>Designed and built by T Sai Krishna Murthy, in collaboration with AI</p>
+          <span className="inline-flex items-center gap-3 mt-7 uppercase text-[16px] text-neon">
+            View case study <Icon.Arrow className="w-5 h-5 transition-transform group-hover:translate-x-1" />
+          </span>
+        </div>
+      </div>
+    </motion.a>
+  );
+}
+
 function Projects() {
   return (
     <section id="projects" className="orbis-section relative py-20 md:py-32 px-5 md:px-16" style={{ background: "#010828" }}>
@@ -480,8 +506,10 @@ function Projects() {
           </motion.a>
         </div>
 
+        <FeaturedProject />
+
         {/* Card grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6 mt-12 md:mt-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6 mt-5 md:mt-6">
           {PROJECTS.map((p, i) => (
             <motion.div key={p.title} {...fadeUp(0.1 + i * 0.08)}
               className="liquid-glass rounded-[32px] p-[18px] transition-colors hover:bg-white/[0.04]">
