@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tijori, an Android app by T Sai Krishna Murthy</title>
+<meta name="description" content="An Android app that keeps a family's important papers together: it scans them, reads them, reminds you before they expire and brings them to your next phone, encrypted.">
+<meta name="author" content="T Sai Krishna Murthy">
+<meta name="theme-color" content="#cdb8fa">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tijori, an Android app by T Sai Krishna Murthy">
+<meta property="og:description" content="Every important paper in the family, safe in one pocket.">
+<meta property="og:image" content="https://neurosensen.github.io/portfolio1/tijori/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://neurosensen.github.io/portfolio1/tijori/">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:Inter;src:url(fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--ink:#15131d;--soft:#5b586b;--violet:#6f50e9;--line:#e7e3f3;--pad:clamp(20px,5vw,72px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:#fff;color:var(--ink);font:400 17px/1.6 Inter,system-ui,sans-serif;overflow-x:hidden}
+a{color:inherit}a:focus-visible{outline:3px solid var(--violet);outline-offset:4px;border-radius:8px}
+img{display:block;max-width:100%;height:auto}
+.wrap{max-width:1180px;margin:0 auto;padding:0 var(--pad)}
+.back{display:inline-block;padding:24px 0;text-decoration:none;font-weight:500}.back:hover{text-decoration:underline;text-underline-offset:4px}
+h1,h2{font-weight:700;letter-spacing:-.045em}
+h1{font-size:clamp(76px,12vw,164px);line-height:.88}
+h2{font-size:clamp(34px,4.6vw,60px);line-height:1.02;text-wrap:balance}
+p{max-width:58ch}
+.hero{position:relative;background:#cdb8fa;overflow:hidden}
+.hero .hills{position:absolute;inset:auto 0 0;width:100%;height:62%;max-width:none}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:40px;align-items:end;min-height:min(860px,96vh)}
+.hero .tx{align-self:center;padding:6px 0 96px}
+.hero .lead{font-size:clamp(22px,2.4vw,32px);line-height:1.25;font-weight:500;letter-spacing:-.02em;margin-top:30px;max-width:21ch}
+.by{margin-top:30px;font-weight:500;max-width:46ch}
+.friends{display:flex;gap:10px;margin-top:40px}.friends img{width:clamp(48px,6vw,78px)}.friends img:nth-child(even){transform:translateY(-10px) rotate(6deg)}.friends img:nth-child(odd){transform:rotate(-6deg)}
+.shot{border-radius:44px;overflow:hidden;background:#fff;box-shadow:0 34px 80px rgba(60,35,140,.26)}
+.hero .shot{width:min(100%,350px);justify-self:end;margin:56px 0 -120px;border-radius:44px 44px 0 0}
+section.wrap{padding-top:clamp(84px,10.5vw,150px)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,7vw,110px);align-items:center}
+.two p{margin-top:20px;color:var(--soft)}
+.panel{border-radius:44px;overflow:hidden;display:flex;justify-content:center;padding:56px 24px 0;height:min(610px,130vw)}
+.panel .shot{width:min(76%,320px);height:max-content;border-radius:34px 34px 0 0;box-shadow:0 20px 60px rgba(40,25,90,.18)}
+.butter{background:#ffebb1}.peach{background:#ffd6cb}.mint{background:#b6efe1}.pink{background:#ffd4e8}.sky{background:#c9dcff}
+.flip>:first-child{order:2}
+table{border-collapse:collapse;width:100%;margin-top:34px}
+th,td{text-align:left;padding:18px 24px 18px 0;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:500;color:var(--soft);font-size:15px}td:first-child{font-weight:600;width:32%}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:48px}.facts b{display:block;font-weight:700;font-size:clamp(40px,5vw,64px);line-height:1;letter-spacing:-.045em}.facts span{display:block;margin-top:10px;color:var(--soft)}
+.end{margin-top:clamp(90px,11vw,160px);border-top:1px solid var(--line);padding:56px 0 72px;display:grid;grid-template-columns:1.3fr .7fr;gap:40px}
+.end p{color:var(--soft);margin-top:14px}.links{display:flex;flex-direction:column;gap:6px;align-items:flex-start}.links a{font-weight:500;font-size:19px;padding:7px 0;text-underline-offset:5px;text-decoration-color:#c9c3dd}.links a:hover{text-decoration-color:var(--ink)}
+@media(max-width:820px){.hero .wrap,.two,.end{grid-template-columns:1fr}.hero .wrap{min-height:0;gap:0}.hero .tx{padding:14px 0 30px}.friends{margin-top:28px}.hero .shot{justify-self:center;margin:0 0 -90px;width:min(82%,330px)}.flip>:first-child{order:0}.panel{border-radius:32px;padding-top:36px}.facts{grid-template-columns:1fr;gap:26px}td,th{display:block;width:auto!important;padding:0}td:first-child{padding-top:20px;border:0}td:last-child{padding:4px 0 20px}tr:first-child{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <svg class="hills" viewBox="0 0 1440 520" preserveAspectRatio="none" aria-hidden="true"><path d="M0 170C220 40 420 220 720 130C980 50 1200 170 1440 40V520H0z" fill="#c0a6f6"/><path d="M0 340C300 250 560 400 840 310C1090 230 1260 330 1440 250V520H0z" fill="#b196f1"/></svg>
+  <div class="wrap">
+    <div class="tx">
+      <a class="back" href="../index.html#projects">Back to portfolio</a>
+      <h1>Tijori</h1>
+      <p class="lead">Every important paper in the family, safe in one pocket.</p>
+      <p class="by">An Android app designed and built by T Sai Krishna Murthy, in collaboration with AI. December 2026.</p>
+      <div class="friends" aria-hidden="true"><img src="art/passport.svg" width="78" height="78" alt=""><img src="art/education.svg" width="78" height="78" alt=""><img src="art/medical.svg" width="78" height="78" alt=""><img src="art/vehicle_rc.svg" width="78" height="78" alt=""><img src="art/receipt.svg" width="78" height="78" alt=""></div>
+    </div>
+    <div class="shot"><img src="home.webp" width="720" height="1560" alt="Tijori's home screen with documents that need attention and recently opened papers"></div>
+  </div>
+</header>
+<main>
+  <section class="wrap" style="padding-top:clamp(110px,13vw,190px)">
+    <h2>The insurance is in the cupboard. The marksheet is at home. The form closes tonight.</h2>
+    <p style="margin-top:22px;color:var(--soft);font-size:20px;line-height:1.5">Every Indian family runs on paper that is needed rarely and urgently. Tijori keeps it together, encrypted, and finds any of it in seconds.</p>
+  </section>
+
+  <section class="wrap two">
+    <div class="panel butter"><div class="shot"><img src="review.webp" width="720" height="1560" loading="lazy" alt="Tijori has read a PAN card and filled in its name, category and hidden number"></div></div>
+    <div><h2>It reads, so nobody has to type</h2><p>Point the camera at a page and Tijori finds its edges, flattens it and removes the shadows. Then it reads the text, in English and Hindi, and fills in the name, the category, the number and the expiry date for you to check.</p></div>
+  </section>
+
+  <section class="wrap two flip">
+    <div class="panel peach"><div class="shot"><img src="renewals.webp" width="720" height="1560" loading="lazy" alt="A calendar of the family's expiry dates, with car insurance and a driving licence coming up"></div></div>
+    <div><h2>Expiry dates stop being surprises</h2><p>Passports, licences and insurance for the whole family sit on one calendar. Reminders arrive in time, even while the app is locked, and never show a document’s name on the lock screen.</p></div>
+  </section>
+
+  <section class="wrap two">
+    <div class="panel mint"><div class="shot"><img src="pack.webp" width="720" height="1560" loading="lazy" alt="A job application pack showing which documents are collected and which are missing"></div></div>
+    <div><h2>One application, one pack</h2><p>Choose college, a job, a visa or a bank account. Tijori lists what such applications usually ask for, fills in the papers you already have and shows what is missing. The whole pack leaves as a single PDF.</p></div>
+  </section>
+
+  <section class="wrap two flip">
+    <div class="panel pink"><div class="shot"><img src="redact.webp" width="720" height="1560" loading="lazy" alt="The PAN number, birth date and QR code on a specimen card are covered before sharing"></div></div>
+    <div><h2>Share the paper, keep the secrets</h2><p>Tijori finds ID numbers, birth dates, phone numbers and QR codes and covers them. The page is then rebuilt as a new picture, so nothing is left underneath for anyone to uncover.</p></div>
+  </section>
+
+  <section class="wrap two">
+    <div class="panel sky"><div class="shot"><img src="cloud.webp" width="720" height="1560" loading="lazy" alt="Tijori shows that all documents are up to date in the person's own Google Drive"></div></div>
+    <div><h2>New phone, same papers</h2><p>Sign in with Google, a phone number or an email address, and the documents appear on the next phone too. They travel through the person’s own Google Drive and are encrypted before they leave, so neither Google nor I can read them.</p></div>
+  </section>
+
+  <section class="wrap">
+    <h2>What private means here</h2>
+    <table>
+      <tr><th>What could go wrong</th><th>What Tijori does about it</th></tr>
+      <tr><td>The app sends data somewhere</td><td>It talks to Google only, to sign in and to reach the person’s own Drive. The app’s network rules refuse every other address, for the libraries inside it as well.</td></tr>
+      <tr><td>Someone gets into the account</td><td>They see encrypted files. An account proves who you are, but only the PIN on your phone, or your documents password on a new one, opens the papers.</td></tr>
+      <tr><td>Someone picks up the phone</td><td>Each file is encrypted with AES-256-GCM. The key is wrapped by the PIN and by a second key inside the phone’s secure hardware. Wrong PINs lead to longer and longer waits.</td></tr>
+      <tr><td>The phone is lost</td><td>Sign in on another one and type the documents password once. For people who prefer a file, there is also one encrypted backup, which Tijori opens again and checks before it says that it worked.</td></tr>
+      <tr><td>A file is damaged or swapped</td><td>Every piece of every file is sealed, so a single changed byte is noticed instead of shown as a broken document.</td></tr>
+    </table>
+    <div class="facts"><div><b>1.4 s</b><span>to lock, unlock and list 2,000 documents, measured on a virtual phone</span></div><div><b>240</b><span>random changes on three simulated phones, and all three ended with the same documents</span></div><div><b>0</b><span>ads, trackers or analytics</span></div></div>
+  </section>
+
+  <div class="wrap"><footer class="end">
+    <div><h2 style="font-size:clamp(30px,3.6vw,46px)">Built by T Sai Krishna Murthy</h2><p>Concept and product direction by me, built in collaboration with AI. All documents shown are invented specimens. Tijori is a private organiser and is not connected to any government service.</p><p>© 2026 T Sai Krishna Murthy. All rights reserved. Tijori is shown here as portfolio work and its source is not public.</p></div>
+    <div class="links"><a href="https://www.linkedin.com/in/sai-krishna-810696297" rel="noopener">LinkedIn</a><a href="https://github.com/Neurosensen" rel="noopener">GitHub</a><a href="privacy/">Privacy policy</a><a href="delete-account/">Delete an account</a><a href="../index.html">More work</a></div>
+  </footer></div>
+</main>
+</body>
+</html>
