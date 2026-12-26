@@ -458,9 +458,9 @@ const PROJECTS = [
 /* ---------- Featured projects ---------- */
 const FEATURED = [
   {
-    name: "Tijori",
-    folder: "tijori/",
-    alt: "Tijori running on two phones: the home screen and a PAN card it has read and filled in",
+    name: "Save Docs",
+    folder: "save-docs/",
+    alt: "Save Docs running on two phones: the home screen and a PAN card it has read and filled in",
     text: "Keeps a family's important papers in one place. It scans them, reads them in English and Hindi, reminds you before they expire and packs the right set for any application. Encrypted on the phone, and there again when you change phones.",
   },
   {
